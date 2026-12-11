@@ -3,8 +3,8 @@ void leds_init()
 {
 	__HAL_RCC_GPIOD_CLK_ENABLE();
 
-	// config PD12 ở chế độ OUTPUT
-	// write vào thanh ghi GPIOD_MODER
+	// Configure PD12 as an output.
+	// Update the GPIOD mode register (MODER).
 	uint32_t* GPIOD_MODER = (uint32_t*)(GPIOD_BASE_ADDR + 0x00);
 	*GPIOD_MODER &= ~(0b11111111 << 24);
 	*GPIOD_MODER |= (0b01 << 24) | (0b01 << 26) | (0b01 << 28) | (0b01 << 28);
@@ -20,20 +20,20 @@ typedef enum
 
 void led_control(led_t led, int led_state)
 {
-	// 0: led tắt
-	// 1: led sáng
-	// nếu led_state == 1 thì write 1 vào thanh ghi GPIOD_ODR
-	// nếu led_state == 0 thì write 0 vào thanh ghi GPIOD_ODR
+	// 0: LED off
+	// 1: LED on
+	// Set the output bit when led_state is 1.
+	// Clear the output bit when led_state is 0.
 	uint32_t* GPIOD_ODR = (uint32_t*)(GPIOD_BASE_ADDR + 0x14);
 	if(led_state == 1)
 	{
-		//write 1 vào thanh ghi GPIOD_ODR
+		// Set the output bit in GPIOD_ODR.
 		*GPIOD_ODR |= (1 << led);
 
 	}
 	else if(led_state == 0)
 	{
-		//write 0 vào thanh ghi GPIOD_ODR
+		// Clear the output bit in GPIOD_ODR.
 		*GPIOD_ODR &= ~(1 << led);
 	}
 }
@@ -41,7 +41,7 @@ void led_control(led_t led, int led_state)
 #define GPIOA_BASE_ADDR 0x40020000
 void button_init()
 {
-	// PA0 ở chế độ INPUT
+	// Configure PA0 as an input.
 	__HAL_RCC_GPIOA_CLK_ENABLE();
 
 	uint32_t* GPIOA_MODER = (uint32_t*)(GPIOA_BASE_ADDR + 0x00);
@@ -50,7 +50,7 @@ void button_init()
 
 int button_get_state()
 {
-	// đọc bit 0 của thanh ghi IDR
+	// Read bit 0 of the input data register (IDR).
 	uint32_t* GPIOA_IDR = (uint32_t*)(GPIOA_BASE_ADDR + 0x10);
 	return (*GPIOA_IDR >> 0) & 0b1;
 }

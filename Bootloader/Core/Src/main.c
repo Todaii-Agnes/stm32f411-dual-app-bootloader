@@ -21,8 +21,8 @@ int button_get_state(){
 	}
 	return button_state;
 }
-#define RESET_HANDLER_ADDR_APP2 0x08008004 // địa chỉ handler app2
-#define RESET_HANDLER_ADDR_APP1 0x08004004 // địa chỉ handler App1
+#define RESET_HANDLER_ADDR_APP2 0x08008004 // App2 reset vector entry
+#define RESET_HANDLER_ADDR_APP1 0x08004004 // App1 reset vector entry
 int main(){
 	HAL_Init();
 	button_init();
@@ -36,7 +36,7 @@ int main(){
 		else{
 			px = RESET_HANDLER_ADDR_APP2;
 		}
-		pf = *px; // *px trả về địa chỉ RESET_HANDLER;
+		pf = *px; // Load the selected application's reset handler.
 		pf();
 	}
 }
